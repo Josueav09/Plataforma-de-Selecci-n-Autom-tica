@@ -1,0 +1,324 @@
+/* ===== ESTILOS GENERALES ===== */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container-fluid {
+    max-width: 1400px;
+}
+
+/* ===== CARDS ===== */
+.card {
+    border-radius: 10px;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+}
+
+/* ===== RULETA ===== */
+.ruleta-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.ruleta {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ruleta-display {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3),
+                inset 0 -5px 20px rgba(0,0,0,0.2);
+    border: 8px solid #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.ruleta-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        transparent 25%, 
+        rgba(255,255,255,0.1) 25%, 
+        rgba(255,255,255,0.1) 50%, 
+        transparent 50%, 
+        transparent 75%, 
+        rgba(255,255,255,0.1) 75%);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+#currentNumber {
+    font-size: 4rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    z-index: 10;
+    position: relative;
+}
+
+/* Animación de giro */
+.ruleta-spinning {
+    animation: spin 0.1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.ruleta-slowing {
+    animation: slowSpin 0.3s ease-out;
+}
+
+@keyframes slowSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(720deg); }
+}
+
+/* Efecto de pulso para el ganador */
+.winner-pulse {
+    animation: pulse 1s ease-in-out 3;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== BADGES DE TICKETS ===== */
+.ticket-badge {
+    display: inline-block;
+    margin: 3px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.ticket-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.ticket-badge.eliminated {
+    opacity: 0;
+    transform: scale(0);
+}
+
+/* ===== GANADORES ===== */
+.winner-card {
+    margin-bottom: 10px;
+    border-left: 4px solid #ffc107;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.winner-badge {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* ===== PROCESO DE SORTEO ===== */
+.process-item {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.process-item.skipped {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+}
+
+.process-item.winner {
+    background-color: #d1e7dd;
+    border-left: 4px solid #198754;
+}
+
+.process-item .badge {
+    font-size: 1rem;
+    padding: 6px 12px;
+}
+
+/* ===== BOTONES ===== */
+#girarBtn {
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 50px;
+    padding: 15px 40px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#girarBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+#girarBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ===== LOADING SPINNER ===== */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* ===== SCROLLBAR PERSONALIZADA ===== */
+#participantsList::-webkit-scrollbar,
+#winnersPanel::-webkit-scrollbar {
+    width: 8px;
+}
+
+#participantsList::-webkit-scrollbar-track,
+#winnersPanel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#participantsList::-webkit-scrollbar-thumb,
+#winnersPanel::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+#participantsList::-webkit-scrollbar-thumb:hover,
+#winnersPanel::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .ruleta {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .ruleta-display {
+        width: 200px;
+        height: 200px;
+    }
+    
+    #currentNumber {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .ruleta {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .ruleta-display {
+        width: 160px;
+        height: 160px;
+    }
+    
+    #currentNumber {
+        font-size: 2.5rem;
+    }
+    
+    #girarBtn {
+        font-size: 1rem;
+        padding: 12px 30px;
+    }
+}
+
+/* ===== EFECTOS ESPECIALES ===== */
+.glow {
+    animation: glow 1.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 193, 7, 0.8);
+    }
+}
+
+/* ===== TEMAS (Opcional) ===== */
+.dark-mode {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.dark-mode .card {
+    background-color: #34495e;
+    color: #ecf0f1;
+}
+
+/* ===== TOAST NOTIFICATIONS ===== */
+.toast-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1050;
+}
+
+/* ===== ANIMACIÓN DE ENTRADA DE PARTICIPANTES ===== */
+.participant-enter {
+    animation: participantEnter 0.3s ease;
+}
+
+@keyframes participantEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

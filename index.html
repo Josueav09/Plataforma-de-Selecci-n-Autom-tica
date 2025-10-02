@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Selección Automática </title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-gift-fill me-2"></i>
+                Plataforma de Selección Automática
+            </span>
+            <button class="btn btn-light btn-sm" id="resetBtn">
+                <i class="bi bi-arrow-clockwise me-1"></i>
+                Reiniciar
+            </button>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Panel Izquierdo: Carga y Participantes -->
+            <div class="col-lg-3 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-file-earmark-excel me-2"></i>Cargar Excel</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Upload File -->
+                        <div class="mb-3">
+                            <label for="fileInput" class="form-label">Subir archivo local:</label>
+                            <input type="file" class="form-control" id="fileInput" accept=".xlsx,.xls">
+                        </div>
+                        
+                        <!-- OneDrive URL -->
+                        <div class="mb-3">
+                            <label for="oneDriveUrl" class="form-label">O pegar URL OneDrive:</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="oneDriveUrl" placeholder="https://...">
+                                <button class="btn btn-primary" id="loadUrlBtn">Cargar</button>
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div id="loadStatus" class="alert d-none" role="alert"></div>
+
+                        <!-- Tickets Counter -->
+                        <div class="mb-3">
+                            <h6>Participantes Activos:</h6>
+                            <h2 class="text-primary" id="ticketCount">0</h2>
+                        </div>
+
+                        <!-- Allow Duplicates -->
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="allowDuplicates">
+                            <label class="form-check-label" for="allowDuplicates">
+                                Permitir tickets duplicados
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Participants List -->
+                <div class="card shadow-sm mt-3">
+                    <div class="card-header bg-secondary text-white">
+                        <h6 class="mb-0"><i class="bi bi-people-fill me-2"></i>Lista de Participantes</h6>
+                    </div>
+                    <div class="card-body p-2" id="participantsList" style="max-height: 400px; overflow-y: auto;">
+                        <p class="text-muted text-center">Carga un archivo Excel para comenzar</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Central: Ruleta -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0 text-center"><i class="bi bi-shuffle me-2"></i>Ruleta de Selección Automáticao</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Opciones de Sorteo -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-center mb-3">Selecciona la Regla de la Selección Automática</h6>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="sorteoOpcion" id="opcion1" value="1" checked>
+                                    <label class="btn btn-outline-primary" for="opcion1">
+                                        Opción 1<br>
+                                        <small>1er número gana</small>
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="sorteoOpcion" id="opcion2" value="2">
+                                    <label class="btn btn-outline-primary" for="opcion2">
+                                        Opción 2<br>
+                                        <small>2do número gana</small>
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="sorteoOpcion" id="opcion3" value="3">
+                                    <label class="btn btn-outline-primary" for="opcion3">
+                                        Opción 3<br>
+                                        <small>3er número gana</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ruleta Visual -->
+                        <div class="ruleta-container mb-4">
+                            <div id="ruleta" class="ruleta">
+                                <div id="ruletaDisplay" class="ruleta-display">
+                                    <span id="currentNumber">?</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botón Girar -->
+                        <div class="text-center mb-3">
+                            <button class="btn btn-success btn-lg px-5" id="girarBtn" disabled>
+                                <i class="bi bi-arrow-clockwise me-2"></i>
+                                GIRAR RULETA
+                            </button>
+                        </div>
+
+                        <!-- Mensajes -->
+                        <div id="sorteoMessage" class="alert alert-info d-none text-center" role="alert"></div>
+
+                        <!-- Proceso de sorteo -->
+                        <div id="sorteoProcess" class="d-none">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="text-center mb-3">Proceso del Sorteo:</h6>
+                                    <div id="processList"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Derecho: Ganadores -->
+            <div class="col-lg-3 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="bi bi-trophy-fill me-2"></i>Ganadores</h5>
+                    </div>
+                    <div class="card-body p-2" id="winnersPanel" style="max-height: 600px; overflow-y: auto;">
+                        <p class="text-muted text-center">Los ganadores aparecerán aquí</p>
+                    </div>
+                </div>
+
+                <!-- Export Buttons -->
+                <div class="mt-3">
+                    <button class="btn btn-outline-primary w-100 mb-2" id="exportBtn" disabled>
+                        <i class="bi bi-download me-2"></i>
+                        Exportar Ganadores (CSV)
+                    </button>
+                    <button class="btn btn-outline-secondary w-100" id="saveStateBtn">
+                        <i class="bi bi-save me-2"></i>
+                        Guardar Estado
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación Reset -->
+    <div class="modal fade" id="resetModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Confirmar Reinicio</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Estás seguro de que deseas reiniciar? Se perderán todos los datos del sorteo actual.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirmResetBtn">Reiniciar Todo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ganador -->
+    <div class="modal fade" id="winnerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="bi bi-trophy-fill me-2"></i>¡Tenemos un Ganador!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <h1 class="display-3 text-success mb-3" id="winnerTicketDisplay"></h1>
+                    <h3 class="text-dark mb-3" id="winnerNameDisplay"></h3>
+                    <p class="lead" id="winnerPrizeDisplay"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@latest/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
